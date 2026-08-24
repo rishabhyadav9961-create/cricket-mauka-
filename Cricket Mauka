@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B6E4F" />
+  <title>Cricket Mauka - All-in-One Cricket Platform</title>
+  <style>
+    :root {
+      --g: #0B6E4F; --gl: #1A8F6A; --sg: #E8F5E9;
+      --bg: #F3F6F4; --d: #1A1A1A; --gr: #5A5A5A; --gold: #D4A017; --red: #C62828;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--d);max-width:480px;margin:0 auto;min-height:100vh;overflow-x:hidden}
+    .hdr{background:var(--g);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:100}
+    .hdr-top{display:flex;align-items:center;gap:10px}
+    .logo{font-size:22px}
+    .hdr h1{font-size:18px;font-weight:700;line-height:1.2}
+    .tag{font-size:11px;opacity:.85}
+    
+    .loc-bar{background:#08543c;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:13px}
+    .loc-btn{background:rgba(255,255,255,0.2);border:none;color:#fff;padding:6px 12px;border-radius:16px;font-size:12px;cursor:pointer;font-weight:600}
+
+    .search{padding:12px 16px;background:#fff;position:sticky;top:90px;z-index:90;box-shadow:0 2px 5px rgba(0,0,0,.03)}
+    .search input{width:100%;padding:12px 14px;border:1px solid #E0E0E0;border-radius:12px;font-size:15px;outline:none;background:var(--bg)}
+    
+    .sec{padding:16px}
+    .sec-t{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+    .card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);position:relative}
+    .card-t{font-size:15px;font-weight:600;margin-bottom:4px}
+    .card-m{font-size:13px;color:var(--gr);margin-bottom:8px}
+    .badge{display:inline-block;background:var(--sg);color:var(--g);font-size:11px;padding:3px 9px;border-radius:20px;margin-right:5px;margin-bottom:4px}
+    .badge.gold{background:#FFF8E1;color:var(--gold)}
+    .badge.loc{background:#E3F2FD;color:#1565C0;font-weight:600}
+    .badge.red{background:#FFEBEE;color:var(--red);font-weight:600}
+    
+    .btn{display:block;width:100%;padding:11px;background:var(--g);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}
+    .btn-o{background:#fff;color:var(--g);border:2px solid var(--g)}
+    .btn-r{display:flex;gap:10px;margin-top:10px}
+    .btn-r .btn{flex:1}
+    
+    .qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 16px}
+    .qa{background:var(--sg);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer}
+    .qi{width:36px;height:36px;background:var(--g);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0}
+    
+    .bnav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#fff;display:flex;border-top:1px solid #E0E0E0;z-index:200;padding-bottom:env(safe-area-inset-bottom)}
+    .ni{flex:1;text-align:center;padding:8px 0 6px;font-size:10px;color:var(--gr);background:none;border:none;cursor:pointer}
+    .ni.active{color:var(--g);font-weight:600}
+    .ni .ic{font-size:20px;display:block;margin-bottom:2px}
+    
+    .scr{display:none;padding-bottom:75px;min-height:100vh}
+    .scr.active{display:block}
+    .empty{text-align:center;padding:30px 20px;color:var(--gr);font-size:13px;background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+    
+    .form-group{margin-bottom:12px}
+    .form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:var(--d)}
+    .form-group input, .form-group select{width:100%;padding:10px 12px;border:1px solid #CCC;border-radius:8px;font-size:14px;outline:none}
+
+    /* Scorecard Controls */
+    .score-box{background:#111;color:#fff;border-radius:16px;padding:18px;text-align:center;margin-bottom:16px}
+    .score-main{font-size:36px;font-weight:800;color:#FFD700;margin:6px 0}
+    .score-sub{font-size:13px;color:#AAA}
+    .score-btns{display:grid;grid-template-columns:repeat(4, 1fr);gap:8px;margin-top:14px}
+    .s-btn{background:#222;color:#fff;border:1px solid #444;padding:10px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer}
+    .s-btn:active{background:var(--g)}
+
+    /* Win Predictor Meter */
+    .win-meter-box{background:#fff;padding:12px;border-radius:12px;margin-top:12px;box-shadow:0 2px 6px rgba(0,0,0,0.05)}
+    .win-bar-bg{height:12px;background:#DDD;border-radius:6px;overflow:hidden;display:flex;margin:8px 0}
+    .win-bar-a{background:var(--g);height:100%;transition:width 0.4s}
+    .win-bar-b{background:var(--red);height:100%;transition:width 0.4s}
+
+    /* Modal Styling */
+    .modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:300;justify-content:center;align-items:center;padding:20px}
+    .modal-box{background:#fff;width:100%;max-width:400px;border-radius:16px;padding:20px;max-height:80vh;overflow-y:auto}
+
+    /* Auction Styling */
+    .auction-stage{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,0.08);text-align:center;margin-bottom:16px}
+    .player-bid-card{font-size:20px;font-weight:700;margin:10px 0;color:var(--g)}
+    .current-bid{font-size:28px;font-weight:800;color:var(--gold);margin:8px 0}
+    .purse-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .purse-card{background:var(--bg);padding:10px;border-radius:8px;font-size:12px;text-align:left;border-left:3px solid var(--g)}
+
+    /* Spin Wheel Box */
+    .wheel-box{background:linear-gradient(135deg, #2c3e50, #000);color:#fff;padding:16px;border-radius:16px;text-align:center;margin-bottom:16px}
+    .wheel-result{font-size:16px;font-weight:700;color:var(--gold);margin:12px 0;min-height:24px}
+  </style>
+</head>
+<body>
+
+<!-- HEADER WITH LOCATION BAR -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="logo">🏏</div>
+    <div><h1>Cricket Mauka</h1><div class="tag">Har Cricketer Ko Milega Ek Mauka</div></div>
+  </div>
+</div>
+<div class="loc-bar">
+  <span>📍 Selected: <strong id="currentLocDisplay">Delhi / New Delhi</strong></span>
+  <button class="loc-btn" onclick="openLocModal()">Change 📍</button>
+</div>
+
+<!-- HOME SCREEN -->
+<div id="home" class="scr active">
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Search near you..." onkeyup="filterContent()">
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa" onclick="show('scorecard')">
+      <div class="qi">🔴</div>
+      <div><div style="font-weight:600;font-size:13px">Live Score</div><div style="font-size:10px;color:var(--gr)">With Commentary</div></div>
+    </div>
+    <div class="qa" onclick="show('auction')">
+      <div class="qi">🔨</div>
+      <div><div style="font-weight:600;font-size:13px">IPL Auction</div><div style="font-size:10px;color:var(--gr)">Teams & Bidding</div></div>
+    </div>
+    <div class="qa" onclick="show('wheel')">
+      <div class="qi">🎡</div>
+      <div><div style="font-weight:600;font-size:13px">Impact Wheel</div><div style="font-size:10px;color:var(--gr)">Rule Advantage</div></div>
+    </div>
+    <div class="qa" onclick="show('tours')">
+      <div class="qi">🏆</div>
+      <div><div style="font-weight:600;font-size:13px">Nearby Tours</div><div style="font-size:10px;color:var(--gr)">Tournaments</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">📊 Match Live Center</div>
+    <div id="hScore"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">🔨 IPL Auction Engine</div>
+    <div id="hAuction"></div>
+  </div>
+</div>
+
+<!-- LIVE SCORECARD SCREEN -->
+<div id="scorecard" class="scr">
+  <div class="hdr"><div class="hdr-top"><h1>Live Match Scorecard</h1></div></div>
+  <div class="sec">
+    <div class="score-box">
+      <span class="badge red">🔴 LIVE MATCH</span>
+      <div id="matchTitleDisplay" style="font-size:14px;margin-top:6px;color:#EEE">Team A vs Team B (Target: 160)</div>
+      <div class="score-main"><span id="scRuns">0</span>/<span id="scWickets">0</span></div>
+      <div class="score-sub">Overs: <span id="scOvers">0.0</span> | CRR: <span id="scCrr">0.00</span></div>
+      
+      <div class="score-btns">
+        <button class="s-btn" onclick="addRun(0)">0</button>
+        <button class="s-btn" onclick="addRun(1)">1</button>
+        <button class="s-btn" onclick="addRun(2)">2</button>
+        <button class="s-btn" onclick="addRun(3)">3</button>
+        <button class="s-btn" style="color:#00E676" onclick="addRun(4)">4</button>
+        <button class="s-btn" style="color:#00E676" onclick="addRun(6)">6</button>
+
+        <button class="s-btn" style="color:#FF5252" onclick="addWicket()">W</button>
+        <button class="s-btn" style="color:#FFD700" onclick="addExtra('wd')">WD</button>
+        <button class="s-btn" style="color:#FFD700" onclick="addExtra('nb')">NB</button>
+        <button class="s-btn" style="grid-column: span 3; background:#333;" onclick="resetScorecard()">Reset Scorecard 🔄</button>
+      </div>
+    </div>
+
+    <!-- AI WIN PREDICTOR -->
+    <div class="win-meter-box">
+      <div style="font-size:13px;font-weight:700;display:flex;justify-content:space-between">
+        <span style="color:var(--g)">Team A: <b id="winPctA">50%</b></span>
+        <span style="color:var(--red)">Team B: <b id="winPctB">50%</b></span>
+      </div>
+      <div class="win-bar-bg">
+        <div id="barA" class="win-bar-a" style="width: 50%;"></div>
+        <div id="barB" class="win-bar-b" style="width: 50%;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gr);text-align:center">📈 AI Dynamic Win Probability Meter</div>
+    </div>
+  </div>
+</div>
+
+<!-- IMPACT PLAYER WHEEL SCREEN -->
+<div id="wheel" class="scr">
+  <div class="hdr"><div class="hdr-top"><h1>Impact Player Spin Wheel</h1></div></div>
+  <div class="sec">
+    <div class="wheel-box">
+      <h3>🎡 Impact Advantage Card</h3>
+      <p style="font-size:12px;color:#BBB;margin-top:4px">Captain match mein ek baar Advantage Card ke liye wheel spin kar sakte hain!</p>
+      
+      <div class="wheel-result" id="wheelResultText">Spin the Wheel to Get Advantage!</div>
+      
+      <button class="btn" style="background:var(--gold);color:#000" onclick="spinImpactWheel()">Spin Impact Wheel 🎡</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE AUCTION SCREEN -->
+<div id="auction" class="scr">
+  <div class="hdr"><div class="hdr-top"><h1>Local Player IPL Auction</h1></div></div>
+  <div class="sec">
+    
+    <!-- CREATE CUSTOM TEAM FORM -->
+    <div class="card" style="border-left:4px solid var(--g);margin-bottom:16px">
+      <h3 style="margin-bottom:8px">🛡️ Nayi Franchise Team Banayein</h3>
+      <form id="createTeamForm" onsubmit="handleCreateTeam(event)">
+        <div class="form-group">
+          <label>Team Name</label>
+          <input type="text" id="teamNameInput" placeholder="e.g. Chennai Super Kings, Mumbai Indians" required>
+        </div>
+        <div class="form-group">
+          <label>Purse Points (Virtual Money)</label>
+          <input type="number" id="teamPurseInput" placeholder="e.g. 10000" value="10000" required>
+        </div>
+        <button type="submit" class="btn">Add Team To Auction ➕</button>
+      </form>
+    </div>
+
+    <!-- REGISTER PLAYER FOR AUCTION -->
+    <div class="card" style="border-left:4px solid var(--gold);margin-bottom:16px">
+      <h3 style="margin-bottom:8px">📝 Player Auction Registration</h3>
+      <form id="auctionRegForm" onsubmit="handleAuctionRegister(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="arcName" placeholder="Aapka Naam" required>
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="arcRole" required>
+            <option value="Batsman">Batsman</option>
+            <option value="Bowler">Bowler</option>
+            <option value="All-Rounder">All-Rounder</option>
+            <option value="Wicket-Keeper">Wicket-Keeper</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Base Price (Pts)</label>
+          <select id="arcBasePrice" required>
+            <option value="100">100 Pts Base Price</option>
+            <option value="200">200 Pts Base Price</option>
+            <option value="500">500 Pts Base Price</option>
+          </select>
+        </div>
+        <button type="submit" class="btn" style="background:var(--gold);color:#000">Register Player 🔨</button>
+      </form>
+    </div>
+
+    <!-- AUCTION BIDDING ENGINE -->
+    <div class="auction-stage">
+      <span class="badge gold">🔨 CURRENT PLAYER ON BID</span>
+      <div id="auctionPlayerName" class="player-bid-card">No Registered Players</div>
+      <div id="auctionPlayerRole" style="font-size:13px;color:var(--gr)">Auction list khali hai</div>
+      <div class="current-bid" id="currentBidPrice">₹0 Pts</div>
+      <div id="highestBidder" style="font-size:13px;font-weight:600;color:var(--g)">Highest Bidder: None</div>
+      
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn btn-o" onclick="raiseBid(100)">+100 Pts</button>
+        <button class="btn btn-o" onclick="raiseBid(500)">+500 Pts</button>
+        <button class="btn" onclick="sellPlayer()">SELL 🔨</button>
+      </div>
+      <button class="btn btn-o" style="margin-top:8px;padding:8px" onclick="nextPlayer()">Next Player ⏩</button>
+    </div>
+
+    <div class="sec-t">🛡️ All Franchise Teams & Purse</div>
+    <div class="purse-list" id="teamsPurseList"></div>
+
+    <div class="sec-t" style="margin-top:16px">📋 Auction Pool (Registered Players)</div>
+    <div id="registeredAuctionPool"></div>
+
+    <div class="sec-t" style="margin-top:16px">🏆 Sold Players List</div>
+    <div id="soldPlayersList"></div>
+
+    <button class="btn btn-o" style="margin-top:16px" onclick="resetAuction()">Reset Auction Data 🔄</button>
+  </div>
+</div>
+
+<!-- TOURNAMENTS SCREEN -->
+<div id="tours" class="scr">
+  <div class="hdr"><div class="hdr-top"><h1>Local Tournaments</h1></div></div>
+  <div id="tourList" class="sec"></div>
+</div>
+
+<!-- PLAYERS SCREEN -->
+<div id="players" class="scr">
+  <div class="hdr"><div class="hdr-top"><h1>Nearby Registered Players</h1></div></div>
+  <div id="playerList" class="sec"></div>
+</div>
+
+<!-- PROFILE SCREEN -->
+<div id="profile" class="scr">
+  <div class="hdr"><div class="hdr-top"><h1>My Profile</h1></div></div>
+  <div class="sec">
+    <div class="card">
+      <h3 style="margin-bottom:12px">👤 Player Profile Create Karein</h3>
+      <form id="profileForm" onsubmit="handleProfileSave(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="pName" placeholder="Aapka Poora Naam" required>
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="pRole" required>
+            <option value="Batsman">Batsman</option>
+            <option value="Bowler">Bowler</option>
+            <option value="All-Rounder">All-Rounder</option>
+            <option value="Wicket-Keeper">Wicket-Keeper</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>State</label>
+          <select id="pState" onchange="loadDistricts('pState','pDistrict')" required></select>
+        </div>
+        <div class="form-group">
+          <label>District</label>
+          <select id="pDistrict" required></select>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Contact Number</label>
+          <input type="tel" id="pContact" placeholder="10 Digit Phone Number" pattern="[0-9]{10}" required>
+        </div>
+        <button type="submit" class="btn">Save Profile 💾</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- LOCATION SELECTION MODAL -->
+<div class="modal" id="locModal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:12px">📍 Location Select Karein</h3>
+    <div class="form-group">
+      <label>State Choose Karein</label>
+      <select id="selState" onchange="loadDistricts('selState','selDistrict')"></select>
+    </div>
+    <div class="form-group">
+      <label>District Choose Karein</label>
+      <select id="selDistrict"></select>
+    </div>
+    <button class="btn" onclick="saveLocation()">Save & Filter Data 🎯</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div class="bnav">
+  <button class="ni active" onclick="show('home')"><span class="ic">🏠</span>Home</button>
+  <button class="ni" onclick="show('scorecard')"><span class="ic">🔴</span>Score</button>
+  <button class="ni" onclick="show('auction')"><span class="ic">🔨</span>Auction</button>
+  <button class="ni" onclick="show('tours')"><span class="ic">🏆</span>Tours</button>
+  <button class="ni" onclick="show('profile')"><span class="ic">👤</span>Profile</button>
+</div>
+
+<script>
+const indiaData = {
+  "Uttar Pradesh": ["Agra", "Aligarh", "Allahabad (Prayagraj)", "Bareilly", "Ghaziabad", "Gorakhpur", "Jhansi", "Kanpur", "Lucknow", "Mathura", "Meerut", "Moradabad", "Noida", "Varanasi"],
+  "Bihar": ["Arrah", "Begusarai", "Bhagalpur", "Bhojpur", "Gaya", "Katihar", "Madhubani", "Muzaffarpur", "Patna", "Purnea", "Rohtas", "Samastipur", "Siwan"],
+  "Delhi": ["Central Delhi", "East Delhi", "New Delhi", "North Delhi", "South Delhi", "West Delhi"],
+  "Maharashtra": ["Ahmednagar", "Aurangabad", "Kolhapur", "Mumbai City", "Mumbai Suburban", "Nagpur", "Nashik", "Pune", "Solapur", "Thane"],
+  "Rajasthan": ["Ajmer", "Alwar", "Bikaner", "Jaipur", "Jodhpur", "Kota", "Sikar", "Udaipur"],
+  "Haryana": ["Ambala", "Faridabad", "Gurugram", "Hisar", "Karnal", "Panipat", "Rohtak"]
+};
+
+let selectedState = localStorage.getItem('user_state') || "Delhi";
+let selectedDistrict = localStorage.getItem('user_district') || "New Delhi";
+
+let tournamentsData = JSON.parse(localStorage.getItem('cm_loc_tours')) || [];
+let playerProfiles = JSON.parse(localStorage.getItem('cm_loc_players')) || [];
+
+// Scorecard Data
+let scoreData = JSON.parse(localStorage.getItem('cm_score_data')) || {
+  runs: 0, wickets: 0, balls: 0, target: 160
+};
+
+// Auction Teams & Pool
+let auctionTeams = JSON.parse(localStorage.getItem('cm_auc_teams')) || [
+  { name: "Chennai Super Kings", purse: 10000 },
+  { name: "Mumbai Indians", purse: 10000 },
+  { name: "Royal Challengers", purse: 10000 }
+];
+
+let auctionPool = JSON.parse(localStorage.getItem('cm_auc_pool')) || [];
+let soldPlayers = JSON.parse(localStorage.getItem('cm_auc_sold')) || [];
+let currentAuctionIndex = 0;
+let currentBid = 100;
+let highestTeam = auctionTeams.length ? auctionTeams[0].name : "None";
+
+// Voice Commentary Engine
+function speakCommentary(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'hi-IN';
+    utterance.rate = 1.0;
+    window.speechSynthesis.speak(utterance);
+  }
+}
+
+function initStates() {
+  const stateIDs = ['selState', 'pState'];
+  stateIDs.forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.innerHTML = Object.keys(indiaData).map(st => `<option value="${st}">${st}</option>`).join('');
+  });
+  loadDistricts('selState', 'selDistrict');
+  loadDistricts('pState', 'pDistrict');
+}
+
+function loadDistricts(stateSelectID, districtSelectID) {
+  const st = document.getElementById(stateSelectID).value;
+  const distEl = document.getElementById(districtSelectID);
+  const districts = indiaData[st] || ["Other"];
+  distEl.innerHTML = districts.map(d => `<option value="${d}">${d}</option>`).join('');
+}
+
+function openLocModal() { document.getElementById('locModal').style.display = 'flex'; }
+function saveLocation() {
+  selectedState = document.getElementById('selState').value;
+  selectedDistrict = document.getElementById('selDistrict').value;
+  localStorage.setItem('user_state', selectedState);
+  localStorage.setItem('user_district', selectedDistrict);
+  document.getElementById('locModal').style.display = 'none';
+  rend();
+}
+
+function show(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  const m={home:0,scorecard:1,auction:2,tours:3,profile:4};
+  if(m[id]!==undefined) document.querySelectorAll('.ni')[m[id]].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// Scorecard Functions with Voice Commentary
+function addRun(r) {
+  scoreData.runs += r;
+  scoreData.balls += 1;
+  saveScore();
+
+  if(r === 6) speakCommentary("Shandar chhakka! Kya shot hai!");
+  else if(r === 4) speakCommentary("Behtareen chauka! Gend boundary ke paar!");
+  else if(r === 0) speakCommentary("Koi run nahi, acchi ball.");
+  else speakCommentary(`${r} run mile.`);
+}
+
+function addWicket() {
+  if(scoreData.wickets < 10) {
+    scoreData.wickets += 1;
+    scoreData.balls += 1;
+    saveScore();
+    speakCommentary("Bada wicket! Batsman out ho gaye hain!");
+  }
+}
+
+function addExtra(type) {
+  scoreData.runs += 1;
+  saveScore();
+  if(type === 'wd') speakCommentary("Wide ball! Ek run extra mila.");
+  else speakCommentary("No ball! Free hit milegi.");
+}
+
+function resetScorecard() {
+  scoreData = { runs: 0, wickets: 0, balls: 0, target: 160 };
+  saveScore();
+  speakCommentary("Scorecard reset ho gaya hai.");
+}
+
+function saveScore() {
+  localStorage.setItem('cm_score_data', JSON.stringify(scoreData));
+  rend();
+}
+
+// Spin Impact Wheel Logic
+const impactCards = [
+  "⚡ Free Hit Next Ball",
+  "🔥 Super Powerplay (2 Overs)",
+  "🎁 Bonus 10 Runs Added",
+  "🛡️ Extra Fielder Allowed",
+  "🎯 Double Runs for Next Ball"
+];
+
+function spinImpactWheel() {
+  const resultText = document.getElementById('wheelResultText');
+  resultText.textContent = "Spinning...";
+  setTimeout(() => {
+    const randomChoice = impactCards[Math.floor(Math.random() * impactCards.length)];
+    resultText.textContent = randomChoice;
+    speakCommentary(`Impact Card mila hai: ${randomChoice}`);
+  }, 1000);
+}
+
+// Auction Logic & Custom Team
+function handleCreateTeam(e) {
+  e.preventDefault();
+  const tName = document.getElementById('teamNameInput').value;
+  const tPurse = parseInt(document.getElementById('teamPurseInput').value);
+  
+  auctionTeams.push({ name: tName, purse: tPurse });
+  localStorage.setItem('cm_auc_teams', JSON.stringify(auctionTeams));
+  document.getElementById('createTeamForm').reset();
+  alert(`Team "${tName}" Auction mein add ho gayi! 🛡️`);
+  rend();
+}
+
+function handleAuctionRegister(e) {
+  e.preventDefault();
+  const player = {
+    id: Date.now(),
+    name: document.getElementById('arcName').value,
+    role: document.getElementById('arcRole').value,
+    basePrice: parseInt(document.getElementById('arcBasePrice').value)
+  };
+
+  auctionPool.push(player);
+  localStorage.setItem('cm_auc_pool', JSON.stringify(auctionPool));
+  document.getElementById('auctionRegForm').reset();
+  alert(`${player.name} Auction Pool mein register ho gaye! 🎉`);
+  rend();
+}
+
+function raiseBid(amount) {
+  if(!auctionPool.length) return alert("Auction Pool khali hai!");
+  if(!auctionTeams.length) return alert("Pehle kam se kam ek Team create karein!");
+  currentBid += amount;
+  const teamNames = auctionTeams.map(t => t.name);
+  highestTeam = teamNames[Math.floor(Math.random() * teamNames.length)];
+  updateAuctionUI();
+}
+
+function nextPlayer() {
+  if(!auctionPool.length) return;
+  currentAuctionIndex = (currentAuctionIndex + 1) % auctionPool.length;
+  currentBid = auctionPool[currentAuctionIndex].basePrice;
+  updateAuctionUI();
+}
+
+function sellPlayer() {
+  if(!auctionPool.length) return alert("Koi registered player nahi hai!");
+  if(!auctionTeams.length) return alert("Koi Franchise Team available nahi hai!");
+  
+  const player = auctionPool[currentAuctionIndex];
+  const team = auctionTeams.find(t => t.name === highestTeam);
+  
+  if(team && team.purse >= currentBid) {
+    team.purse -= currentBid;
+    soldPlayers.unshift({ name: player.name, role: player.role, team: team.name, price: currentBid });
+    
+    auctionPool.splice(currentAuctionIndex, 1);
+    if(currentAuctionIndex >= auctionPool.length) currentAuctionIndex = 0;
+
+    localStorage.setItem('cm_auc_teams', JSON.stringify(auctionTeams));
+    localStorage.setItem('cm_auc_sold', JSON.stringify(soldPlayers));
+    localStorage.setItem('cm_auc_pool', JSON.stringify(auctionPool));
+
+    alert(`${player.name} SOLD to ${team.name} for ${currentBid} Pts! 🎉`);
+    currentBid = auctionPool.length ? auctionPool[currentAuctionIndex].basePrice : 100;
+    rend();
+  } else {
+    alert("Team ke paas itne Purse points nahi hain!");
+  }
+}
+
+function resetAuction() {
+  auctionTeams = [
+    { name: "Chennai Super Kings", purse: 10000 },
+    { name: "Mumbai Indians", purse: 10000 },
+    { name: "Royal Challengers", purse: 10000 }
+  ];
+  soldPlayers = []; auctionPool = []; currentBid = 100;
+  localStorage.removeItem('cm_auc_teams');
+  localStorage.removeItem('cm_auc_sold');
+  localStorage.removeItem('cm_auc_pool');
+  rend();
+}
+
+function updateAuctionUI() {
+  if(auctionPool.length > 0 && auctionPool[currentAuctionIndex]) {
+    const p = auctionPool[currentAuctionIndex];
+    document.getElementById('auctionPlayerName').textContent = p.name;
+    document.getElementById('auctionPlayerRole').textContent = `Role: ${p.role} | Base Price: ₹${p.basePrice} Pts`;
+  } else {
+    document.getElementById('auctionPlayerName').textContent = "No Registered Players";
+    document.getElementById('auctionPlayerRole').textContent = "Upar form se register karein";
+    currentBid = 0;
+  }
+  document.getElementById('currentBidPrice').textContent = "₹" + currentBid + " Pts";
+  document.getElementById('highestBidder').textContent = "Highest Bidder: " + (auctionTeams.length ? highestTeam : "None");
+}
+
+function handleProfileSave(e) {
+  e.preventDefault();
+  const newPlayer = {
+    id: Date.now(), name: document.getElementById('pName').value, role: document.getElementById('pRole').value,
+    state: document.getElementById('pState').value, district: document.getElementById('pDistrict').value, contact: document.getElementById('pContact').value
+  };
+  playerProfiles.unshift(newPlayer);
+  localStorage.setItem('cm_loc_players', JSON.stringify(playerProfiles));
+  alert('Profile Created! 🎉');
+  rend();
+  show('players');
+}
+
+function filterContent() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(c => c.style.display = c.textContent.toLowerCase().includes(query) ? '' : 'none');
+}
+
+function rend(){
+  document.getElementById('currentLocDisplay').textContent = selectedState + ' / ' + selectedDistrict;
+  
+  // Update Scorecard UI
+  const overs = Math.floor(scoreData.balls / 6) + '.' + (scoreData.balls % 6);
+  const totalOversDec = (scoreData.balls / 6);
+  const crr = totalOversDec > 0 ? (scoreData.runs / totalOversDec).toFixed(2) : '0.00';
+  
+  document.getElementById('scRuns').textContent = scoreData.runs;
+  document.getElementById('scWickets').textContent = scoreData.wickets;
+  document.getElementById('scOvers').textContent = overs;
+  document.getElementById('scCrr').textContent = crr;
+
+  // Win Predictor Calculation
+  let baseWinA = 50 + (scoreData.runs * 0.3) - (scoreData.wickets * 5) - (totalOversDec * 1.5);
+  baseWinA = Math.min(Math.max(Math.round(baseWinA), 5), 95);
+  let baseWinB = 100 - baseWinA;
+
+  document.getElementById('winPctA').textContent = baseWinA + "%";
+  document.getElementById('winPctB').textContent = baseWinB + "%";
+  document.getElementById('barA').style.width = baseWinA + "%";
+  document.getElementById('barB').style.width = baseWinB + "%";
+
+  document.getElementById('hScore').innerHTML = `
+    <div class="card" style="background:#111;color:#fff;border-left:4px solid var(--red)">
+      <div style="font-size:12px;color:var(--gold)">🔴 LIVE MATCH SCORE</div>
+      <div style="font-size:24px;font-weight:800;margin:4px 0">${scoreData.runs}/${scoreData.wickets} <span style="font-size:14px;font-weight:normal;color:#AAA">(${overs} Ov)</span></div>
+      <button class="btn" style="margin-top:6px;background:#333;color:#fff" onclick="show('scorecard')">Open Scorecard Console 📊</button>
+    </div>
+  `;
+
+  updateAuctionUI();
+
+  // Purse List
+  document.getElementById('teamsPurseList').innerHTML = auctionTeams.length ? auctionTeams.map(t => `
+    <div class="purse-card">
+      <div style="font-weight:700;font-size:13px">${t.name}</div>
+      <div style="color:var(--g);font-weight:600">💰 Purse: ${t.purse} pts</div>
+    </div>
+  `).join('') : `<div class="empty">Koi team add nahi hai. Nayi team create karein!</div>`;
+
+  // Registered Pool List
+  document.getElementById('registeredAuctionPool').innerHTML = auctionPool.length ? auctionPool.map(p => `
+    <div class="card" style="padding:10px;margin-bottom:8px">
+      <div style="font-size:14px;font-weight:700">🏏 ${p.name} (${p.role})</div>
+      <div style="font-size:12px;color:var(--gr)">Base Price: <b>₹${p.basePrice} Pts</b></div>
+    </div>
+  `).join('') : `<div class="empty">Abhi koi player pool mein registered nahi hai.</div>`;
+
+  // Sold Players List
+  document.getElementById('soldPlayersList').innerHTML = soldPlayers.length ? soldPlayers.map(p => `
+    <div class="card" style="padding:10px;margin-bottom:8px">
+      <div style="font-size:14px;font-weight:700">${p.name} (${p.role})</div>
+      <div style="font-size:12px;color:var(--gr)">Bought by <b>${p.team}</b> for <span style="color:var(--g);font-weight:bold">₹${p.price} pts</span></div>
+    </div>
+  `).join('') : `<div class="empty">Abhi koi player sell nahi hua hai.</div>`;
+
+  // Tournaments
+  const nearbyTours = tournamentsData.filter(t => t.district === selectedDistrict || t.state === selectedState);
+  const tourHTML = nearbyTours.length ? nearbyTours.map(t => `
+    <div class="card">
+      <div class="card-t">${t.title}</div>
+      <div class="card-m"><span class="badge loc">📍 ${t.district}, ${t.state}</span></div>
+      <div style="font-size:12px;color:var(--gr);margin-bottom:6px">🏟️ Venue: ${t.venue}</div>
+      <span class="badge gold">${t.fee}</span>
+      <div class="btn-r">
+        <a class="btn" href="https://wa.me/91${t.phone}" target="_blank">💬 Contact Organizer</a>
+      </div>
+    </div>
+  `).join('') : `<div class="empty">Aapke district mein abhi koi tournament nahi hai.</div>`;
+
+  document.getElementById('tourList').innerHTML = tourHTML;
+
+  // Home Auction Preview
+  document.getElementById('hAuction').innerHTML = `
+    <div class="card" style="border-left:4px solid var(--gold)">
+      <div class="card-t">🔨 IPL Auction Hub</div>
+      <div class="card-m">Total Teams: <b>${auctionTeams.length}</b> | Players in Pool: <b>${auctionPool.length}</b></div>
+      <button class="btn" style="margin-top:6px" onclick="show('auction')">Manage Teams & Bidding 🚀</button>
+    </div>
+  `;
+}
+
+initStates();
+rend();
+</script>
+</body>
+</html>
